@@ -25,7 +25,10 @@ $skills         = array_filter(array_map('trim', explode(',', $data['skills'] ??
     <header class="site-header">
         <div class="container nav-bar">
             <a href="#top" class="logo"><?= e($data['logo']) ?></a>
-            <nav class="nav-links">
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                MENU
+            </button>
+            <nav class="nav-links" id="nav-links">
                 <a href="#about"><span>01</span> About</a>
                 <a href="#projects"><span>02</span> Projects</a>
                 <a href="#experience"><span>03</span> Experience</a>
@@ -187,6 +190,25 @@ $skills         = array_filter(array_map('trim', explode(',', $data['skills'] ??
             <p class="mono-tag"><?= e($data['location']) ?></p>
         </div>
     </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('is-open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.textContent = isOpen ? 'CLOSE' : 'MENU';
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('is-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.textContent = 'MENU';
+            });
+        });
+    </script>
 
 </body>
 </html>
