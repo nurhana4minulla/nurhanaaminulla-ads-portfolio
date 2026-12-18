@@ -1,6 +1,5 @@
 <?php
 
-// Change this password hash using password_hash('your_new_password', PASSWORD_DEFAULT)
 define('ADMIN_PASSWORD_HASH', password_hash('hana2026', PASSWORD_DEFAULT));
 
 function portfolioPdo(): PDO
